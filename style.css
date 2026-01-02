@@ -1,36 +1,115 @@
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f2f2f2;
-    text-align: center;
     margin: 0;
-    padding: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #74ebd5, #acb6e5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
 }
 
-#startScreen, #gameScreen, #gameOverScreen {
-    margin-top: 50px;
+/* ---------- LAYOUT ---------- */
+.container {
+    background: white;
+    width: 420px;
+    padding: 30px;
+    border-radius: 18px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    text-align: center;
 }
 
-#gameScreen div {
-    font-size: 18px;
+.screen {
+    display: block;
+}
+
+.hidden {
+    display: none;
+}
+
+/* ---------- TEXT ---------- */
+h1 {
+    margin: 10px 0;
+    font-size: 2.2rem;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 0.95rem;
+    color: #555;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+.primary {
+    background: #6c63ff;
+    color: white;
+}
+
+.secondary {
+    background: #ff7675;
+    color: white;
+}
+
+/* ---------- GAME INFO ---------- */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
     margin-bottom: 20px;
+    font-weight: 600;
 }
 
+/* ---------- GAME BOARD ---------- */
 #gameBoard {
     display: grid;
-    grid-template-columns: repeat(4, 100px);
-    gap: 12px;
+    grid-template-columns: repeat(4, 80px);
+    gap: 14px;
     justify-content: center;
 }
 
+/* ---------- CARDS ---------- */
 .card {
-    width: 100px;
+    width: 80px;
     height: 100px;
-    background-color: #4CAF50;
+    background: #6c63ff;
+    border-radius: 14px;
     color: white;
-    font-size: 40px;
+    font-size: 32px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     user-select: none;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.card:hover {
+    transform: scale(1.08);
+}
+
+.card.flipped {
+    background: #ffd369;
+    color: #333;
+    cursor: default;
 }

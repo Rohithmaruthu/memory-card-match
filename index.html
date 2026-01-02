@@ -2,33 +2,38 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Memory Card Match Game</title>
+    <title>Memory Match</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- START SCREEN -->
-    <div id="startScreen">
-        <h1>Memory Card Match</h1>
-        <p>Match all card pairs before time runs out.</p>
-        <button id="startBtn">Start Game</button>
-    </div>
+    <div class="container">
 
-    <!-- GAME SCREEN -->
-    <div id="gameScreen" style="display: none;">
-        <div>
-            Score: <span id="score">0</span> |
-            Time: <span id="time">60</span>s
+        <!-- START SCREEN -->
+        <div id="startScreen" class="screen">
+            <h1>🧠 Memory Match</h1>
+            <p>Flip the cards and match all pairs before time runs out.</p>
+            <button id="startBtn" class="btn primary">Start Game</button>
         </div>
 
-        <div id="gameBoard"></div>
-    </div>
+        <!-- GAME SCREEN -->
+        <div id="gameScreen" class="screen hidden">
+            <div class="top-bar">
+                <div>⏱ Time: <span id="time">60</span>s</div>
+                <div>⭐ Score: <span id="score">0</span></div>
+            </div>
 
-    <!-- GAME OVER SCREEN -->
-    <div id="gameOverScreen" style="display: none;">
-        <h2>Game Over</h2>
-        <p>Your Score: <span id="finalScore"></span></p>
-        <button id="restartBtn">Play Again</button>
+            <div id="gameBoard"></div>
+        </div>
+
+        <!-- GAME OVER SCREEN -->
+        <div id="gameOverScreen" class="screen hidden">
+            <h2 id="gameOverText">Game Over</h2>
+            <p>Your Score</p>
+            <h1 id="finalScore">0</h1>
+            <button id="restartBtn" class="btn secondary">Play Again</button>
+        </div>
+
     </div>
 
     <script src="script.js"></script>

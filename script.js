@@ -7,6 +7,8 @@ let secondCard;
 
 const startButton = document.getElementById('startBtn');
 startButton.addEventListener('click', startGame);
+const restartButton = document.getElementById('restartBtn');
+restartButton.addEventListener('click', restartGame);
 
 const scoreDisplay = document.getElementById('score');
 const timerDisplay = document.getElementById('time');
@@ -15,6 +17,7 @@ const gameScreen = document.getElementById('gameScreen');
 const gameOverScreen = document.getElementById('gameOverScreen');
 const finalScoreDisplay = document.getElementById('finalScore');
 const gameBoard = document.getElementById('gameBoard');
+const gameOverText = document.getElementById('gameOverText');
 
 let cardValues = ["A", "A", "B", "B", "C", "C", "D", "D", "E", "E", "F", "F", "G", "G", "H", "H"];
 
@@ -76,6 +79,8 @@ function createCards() {
         card.textContent = "";
 
         gameBoard.appendChild(card);
+
+        card.addEventListener('click', () => flipCard(card));
     }
 }
 
@@ -83,6 +88,7 @@ function flipCard(card) {
     if (!isGameActive || card.textContent !== "" || card === firstCard) return;
 
     card.textContent = card.dataset.value;
+    card.classList.add('flipped');
 
     if (!firstCard) {
         firstCard = card;
@@ -99,13 +105,40 @@ function checkMatch() {
 
         firstCard = null;
         secondCard = null;
+
+        if (score == 80) {
+            endGame();
+            gameOverText.textContent = "Congratulations! You Won!";
+        }
     } else {
         setTimeout(() => {
             firstCard.textContent = "";
             secondCard.textContent = "";
+
+            firstCard.classList.remove('flipped');
+            secondCard.classList.remove('flipped');
+
             firstCard = null;
             secondCard = null;
         }
         , 800);
     }
+}
+
+
+
+function restartGame() {
+    gameOverScreen.style.display = 'none';
+    startScreen.style.display = 'block';
+
+    clearInterval(timer);
+
+    score = 0;
+    timeLeft = 60;
+    scoreDisplay.textContent = "0";
+    timerDisplay.textContent = "60";
+
+    firstCard = null;
+    secondCard = null;
+    gameBoard.innerHTML = '';
 }
